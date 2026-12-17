@@ -9,13 +9,18 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 - scenes/opener.tscn is the main scene. The layout lives here so the editor is not empty.
 - scenes/panel.tscn is the follow-on scene.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
-- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
+- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene, moves PanelMark, and plays the tap and reject sounds.
+- scripts/phone_shell.gd draws the mock iPhone: SafeGuide (hardware off) draws the unsafe band and safe-area line under the UI, PhoneShell (hardware on) draws the island, status glyphs, corners and home indicator on top.
+- scripts/welcome.gd is the welcome card on the opener. It is optional; the presenter checks for it.
+- scenes/pause_veil.tscn and scripts/pause_veil.gd show the pause veil in both scenes.
+- assets/hub_theme.tres is the m5x7 Hub theme. assets/CREDITS.md lists the CC0 files.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
 - autoload/launch_events.gd sends session_start, boot_ok, first_input, session_end, and quit only after app_id and build_id are both set.
 - mcp/register.gd registers the game MCP tools.
 - tests/gdscript holds the Autowork tests.
 - tools/check_names.py fails if a gameplay declaration matches the source template.
 - docs/crash-reporting.md explains the sidecar.
+- tools/capture/capture.tscn plays the loop by itself for the README preview and prints each check.
 
 ## Extend
 

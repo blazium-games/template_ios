@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_veil.gd" id="1_veil"]
+[ext_resource type="Theme" path="res://assets/hub_theme.tres" id="2_theme"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/pause_toggle.ogg" id="3_click"]
+
+[node name="PauseVeil" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_veil")
+
+[node name="Veil" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+color = Color(0.06, 0.04, 0.1, 0.8)
+
+[node name="Box" type="PanelContainer" parent="Veil"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -140.0
+offset_right = 300.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="Veil/Box"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Says" type="Label" parent="Veil/Box/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 112
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Veil/Box/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+text = "Esc to resume"
+horizontal_alignment = 1
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_click")
+volume_db = -14.0
