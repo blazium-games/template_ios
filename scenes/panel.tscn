@@ -1,19 +1,95 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/follow.gd" id="1_follow"]
+[ext_resource type="Script" path="res://scripts/phone_shell.gd" id="2_shell"]
+[ext_resource type="Theme" path="res://assets/hub_theme.tres" id="3_theme"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/confirm_soft.ogg" id="4_confirm"]
+[ext_resource type="PackedScene" path="res://scenes/pause_veil.tscn" id="5_veil"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_open"]
+content_margin_left = 56.0
+content_margin_top = 48.0
+content_margin_right = 56.0
+content_margin_bottom = 48.0
+bg_color = Color(0.137, 0.11, 0.216, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.5, 0.88, 0.63, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+shadow_color = Color(0.5, 0.88, 0.63, 0.2)
+shadow_size = 28
 
 [node name="Follow" type="Node2D"]
 script = ExtResource("1_follow")
 
 [node name="SheetLens" type="Camera2D" parent="."]
+anchor_mode = 0
 
 [node name="Field" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(0, 0, 1080, 0, 1080, 1920, 0, 1920)
-color = Color(0.1, 0.14, 0.2, 1)
+vertex_colors = PackedColorArray(0.12, 0.16, 0.24, 1, 0.1, 0.13, 0.22, 1, 0.05, 0.06, 0.1, 1, 0.06, 0.07, 0.12, 1)
 
-[node name="ClearPanel" type="ColorRect" parent="."]
-offset_left = 48
-offset_top = 62
-offset_right = 1032
-offset_bottom = 420
-color = Color(0.25, 0.4, 0.7, 1)
+[node name="Notch" type="ColorRect" parent="."]
+offset_right = 1080.0
+offset_bottom = 62.0
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.06, 1)
+
+[node name="SafeGuide" type="Node2D" parent="."]
+script = ExtResource("2_shell")
+
+[node name="ClearPanel" type="PanelContainer" parent="."]
+offset_left = 48.0
+offset_top = 62.0
+offset_right = 1032.0
+offset_bottom = 380.0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_open")
+
+[node name="Rows" type="VBoxContainer" parent="ClearPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Kicker" type="Label" parent="ClearPanel/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.88, 0.63, 1)
+theme_override_font_sizes/font_size = 32
+text = "PANEL OPEN"
+
+[node name="Title" type="Label" parent="ClearPanel/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "scenes/panel.tscn"
+
+[node name="Body" type="Label" parent="ClearPanel/Rows"]
+custom_minimum_size = Vector2(872, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.76, 0.9, 1)
+text = "It opened because its top (62) is clear of the notch. Build your next screen here."
+autowrap_mode = 3
+
+[node name="PhoneShell" type="Node2D" parent="."]
+script = ExtResource("2_shell")
+hardware = true
+
+[node name="Made" type="Label" parent="."]
+offset_top = 1790.0
+offset_right = 1080.0
+offset_bottom = 1840.0
+theme = ExtResource("3_theme")
+theme_override_colors/font_color = Color(0.6, 0.55, 0.7, 1)
+text = "Made with Blazium"
+horizontal_alignment = 1
+
+[node name="ConfirmSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_confirm")
+volume_db = -12.0
+
+[node name="PauseVeil" parent="." instance=ExtResource("5_veil")]

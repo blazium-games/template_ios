@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/capture/demo_driver.gd" id="1_driver"]
+
+[node name="Capture" type="Node2D"]
+
+[node name="SheetLens" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="DemoDriver" type="Node" parent="."]
+script = ExtResource("1_driver")

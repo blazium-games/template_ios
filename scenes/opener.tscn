@@ -1,24 +1,218 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Script" path="res://scripts/phone_shell.gd" id="2_shell"]
+[ext_resource type="Theme" path="res://assets/hub_theme.tres" id="3_theme"]
+[ext_resource type="Script" path="res://scripts/welcome.gd" id="4_welcome"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/tap_soft.ogg" id="5_tap"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/reject_soft.ogg" id="6_reject"]
+[ext_resource type="PackedScene" path="res://scenes/pause_veil.tscn" id="7_veil"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mark"]
+bg_color = Color(0.137, 0.11, 0.216, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+shadow_color = Color(0.678, 0.255, 0.871, 0.25)
+shadow_size = 28
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_line"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.678, 0.255, 0.871, 0.35)
 
 [node name="Opener" type="Node2D"]
 script = ExtResource("1_opener")
 
 [node name="SheetLens" type="Camera2D" parent="."]
+anchor_mode = 0
 
 [node name="Field" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(0, 0, 1080, 0, 1080, 1920, 0, 1920)
-color = Color(0.12, 0.14, 0.18, 1)
+vertex_colors = PackedColorArray(0.17, 0.12, 0.28, 1, 0.14, 0.1, 0.24, 1, 0.06, 0.045, 0.1, 1, 0.08, 0.06, 0.13, 1)
 
 [node name="Notch" type="ColorRect" parent="."]
-offset_right = 1080
-offset_bottom = 62
-color = Color(0.05, 0.05, 0.08, 1)
+offset_right = 1080.0
+offset_bottom = 62.0
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.06, 1)
 
-[node name="PanelMark" type="ColorRect" parent="."]
-offset_left = 48
-offset_top = 62
-offset_right = 1032
-offset_bottom = 420
-color = Color(0.25, 0.4, 0.7, 1)
+[node name="SafeGuide" type="Node2D" parent="."]
+script = ExtResource("2_shell")
+
+[node name="PanelMark" type="Panel" parent="."]
+offset_left = 48.0
+offset_top = 62.0
+offset_right = 1032.0
+offset_bottom = 420.0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_mark")
+
+[node name="Kicker" type="Label" parent="PanelMark"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 56.0
+offset_right = 928.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+theme_override_font_sizes/font_size = 32
+text = "SAMPLE PANEL"
+
+[node name="Title" type="Label" parent="PanelMark"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 100.0
+offset_right = 928.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 96
+text = "Hello, iPhone"
+
+[node name="Body" type="Label" parent="PanelMark"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 206.0
+offset_right = 928.0
+offset_bottom = 256.0
+theme_override_colors/font_color = Color(0.75, 0.7, 0.85, 1)
+text = "Your first screen goes here."
+
+[node name="Status" type="Label" parent="PanelMark"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 270.0
+offset_right = 928.0
+offset_bottom = 320.0
+text = "top = 62  clear of the notch"
+
+[node name="PhoneShell" type="Node2D" parent="."]
+script = ExtResource("2_shell")
+hardware = true
+
+[node name="Welcome" type="PanelContainer" parent="."]
+offset_left = 48.0
+offset_top = 520.0
+offset_right = 1032.0
+offset_bottom = 1400.0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("4_welcome")
+
+[node name="Rows" type="VBoxContainer" parent="Welcome"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Heading" type="Label" parent="Welcome/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "Welcome to iOS"
+
+[node name="Rule" type="Label" parent="Welcome/Rows"]
+custom_minimum_size = Vector2(872, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.76, 0.9, 1)
+text = "The top 62 px belong to the Dynamic Island. notch_clear(top) rejects any panel whose top is under 62, so nothing opens behind the camera."
+autowrap_mode = 3
+
+[node name="Line" type="PanelContainer" parent="Welcome/Rows"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_line")
+
+[node name="Open" type="HBoxContainer" parent="Welcome/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Key" type="PanelContainer" parent="Welcome/Rows/Open"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Welcome/Rows/Open/Key"]
+layout_mode = 2
+text = "F / tap"
+horizontal_alignment = 1
+
+[node name="Says" type="Label" parent="Welcome/Rows/Open"]
+layout_mode = 2
+text = "open the panel"
+
+[node name="Pull" type="HBoxContainer" parent="Welcome/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Key" type="PanelContainer" parent="Welcome/Rows/Pull"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Welcome/Rows/Pull/Key"]
+layout_mode = 2
+text = "Space"
+horizontal_alignment = 1
+
+[node name="Says" type="Label" parent="Welcome/Rows/Pull"]
+layout_mode = 2
+text = "pull it under the notch"
+
+[node name="Pause" type="HBoxContainer" parent="Welcome/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Key" type="PanelContainer" parent="Welcome/Rows/Pause"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Text" type="Label" parent="Welcome/Rows/Pause/Key"]
+layout_mode = 2
+text = "Esc"
+horizontal_alignment = 1
+
+[node name="Says" type="Label" parent="Welcome/Rows/Pause"]
+layout_mode = 2
+text = "pause and resume"
+
+[node name="Notice" type="Label" parent="Welcome/Rows"]
+custom_minimum_size = Vector2(872, 110)
+layout_mode = 2
+modulate = Color(0.5, 0.88, 0.63, 1)
+text = "The panel is clear of the notch. F or tap opens it."
+autowrap_mode = 3
+
+[node name="Next" type="Label" parent="Welcome/Rows"]
+custom_minimum_size = Vector2(872, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+text = "Next: swap the sample panel for your first screen in scenes/opener.tscn. The rule lives in scripts/rules.gd."
+autowrap_mode = 3
+
+[node name="Made" type="Label" parent="."]
+offset_top = 1790.0
+offset_right = 1080.0
+offset_bottom = 1840.0
+theme = ExtResource("3_theme")
+theme_override_colors/font_color = Color(0.6, 0.55, 0.7, 1)
+text = "Made with Blazium"
+horizontal_alignment = 1
+
+[node name="TapSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_tap")
+volume_db = -12.0
+
+[node name="RejectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_reject")
+volume_db = -12.0
+
+[node name="PauseVeil" parent="." instance=ExtResource("7_veil")]
